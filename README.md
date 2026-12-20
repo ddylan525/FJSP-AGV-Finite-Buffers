@@ -39,7 +39,7 @@ The [vdata](vdata_new) and [rdata](rdata_new) folders each contain `la01.fjs` th
 
 - **File layout.** The first three header fields give the numbers of jobs, physical machines, and AGVs. Two additional summary fields follow. Each subsequent line describes one job. All AGVs are eligible for all operations.
 - **Travel times.** Use the shared [17 × 17 travel-time matrix](transport_time_matrix.txt) directly. Row and column 0 represent the source, indices 1 through M represent the physical machines, and index 16 represents the terminal. Use the terminal index even when M is less than 15. The files contain only processing operations, so include final delivery separately.
-- **Coordinates.** [Machine layouts](machine_layouts.json) are keyed by folder name and instance stem, for example `rdata_new` and `la01`. Each list gives (x, y) pairs in machine ID order. The nearest-AGV rules use these coordinates for selection. Actual travel uses the matrix.
+- **Reproducibility note.** Some dispatching rules used separate machine coordinates to select the nearest AGV. These coordinates are not included in this dataset.
 - **Initial estimates.** For reproducing the policy inputs, let D be the travel-time matrix with each entry divided by two and rounded down. For the first operation, average D from the source to its eligible machines. For each later operation, average D over all pairs of preceding and current eligible machines, and add the average from the preceding eligible machines to nodes 0 through M. Round the sum to two decimals. Estimate final delivery using the original travel-time matrix from the last eligible machines to node 16.
 
 ## Operation encoding
